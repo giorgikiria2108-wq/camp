@@ -3,314 +3,300 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ბათუმის საზაფხულო ბანაკი სტუდენტებისთვის</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts (BPG Nino Mtavruli / Font-family replacement for Georgian) -->
-    <link href="https://fonts.googleapis.com/css2?family=Helvetica+Neue&display=swap" rel="stylesheet">
+    <title>ახალგაზრდული ლიდერობის ბანაკი ბათუმში</title>
     <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
         body {
-            font-family: 'Helvetica Neue', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        /* პროგრამების სექცია */
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .price {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        /* გალერეა */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            padding: 15px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* რეგისტრაციის ფორმა */
+        .form-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: 2px solid var(--primary);
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* პოპაპი */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .modal-content h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            background-color: var(--dark);
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 scroll-smooth">
+<body>
 
-    <!-- ნავიგაცია -->
-    <nav class="bg-white/80 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm border-b border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <span class="text-2xl">🌊</span>
-                <span class="font-bold text-xl text-indigo-600 tracking-wide">BatumiCamp 2026</span>
-            </div>
-            <div class="flex gap-6 font-medium text-sm">
-                <a href="#about" class="hover:text-indigo-600 transition">ბანაკის შესახებ</a>
-                <a href="#packages" class="hover:text-indigo-600 transition">პაკეტები</a>
-                <a href="#gallery" class="hover:text-indigo-600 transition">გალერეა</a>
-                <a href="#register" class="bg-indigo-600 text-white px-4 py-2 rounded-full hover:bg-indigo-700 transition shadow-sm">რეგისტრაცია</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero სექცია -->
-    <header class="relative pt-24 pb-20 md:pt-32 md:pb-24 bg-gradient-to-br from-indigo-900 via-indigo-800 to-blue-700 text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1561361058-c24cecae35ca?auto=format&fit=crop&w=1200&q=80')] bg-cover bg-center"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <span class="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">სტუდენტური პროექტი 2026</span>
-            <h1 class="text-4xl md:text-6xl font-black mt-4 mb-6 leading-tight">გაატარე დაუვიწყარი დღეები <br><span class="text-yellow-400">ბათუმის საზაფხულო ბანაკში!</span></h1>
-            <p class="text-lg md:text-xl text-indigo-100 max-w-2xl mx-auto mb-10">აღმოაჩინე ახალი მეგობრები, მიიღე არაფორმალური განათლება და დაისვენე შავი ზღვის სანაპიროზე.</p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#register" class="bg-yellow-400 text-slate-900 font-bold px-8 py-4 rounded-xl hover:bg-yellow-300 transition transform hover:-translate-y-0.5 shadow-lg">დარეგისტრირდი ახლავე</a>
-                <a href="#packages" class="bg-white/10 text-white border border-white/20 font-semibold px-8 py-4 rounded-xl hover:bg-white/20 transition backdrop-blur-sm">იხილე პაკეტები</a>
-            </div>
-        </div>
+    <header>
+        <h1>ახალგაზრდული ლიდერობისა და შემეცნებითი ბანაკი</h1>
+        <p>აღმოაჩინე ახალი უნარები, დაუმეგობრდი თანატოლებს და გაატარე დაუვიწყარი ზაფხული ბათუმში!</p>
     </header>
 
-    <!-- ბანაკის შესახებ -->
-    <section id="about" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <h2 class="text-3xl font-bold text-slate-950 mb-4">რას გთავაზობთ ბანაკი?</h2>
-            <p class="text-slate-600">ჩვენი მიზანია შევკრიბოთ სტუდენტები მთელი საქართველოდან, შევქმნათ საინტერესო ვორქშოფები, გასართობი აქტივობები და დაუვიწყარი მოგონებები ბათუმში.</p>
-        </div>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-                <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-2xl mb-6">💡</div>
-                <h3 class="text-xl font-bold mb-3 text-slate-900">სემინარები და ვორქშოფები</h3>
-                <p class="text-slate-600 text-sm leading-relaxed">ლიდერშიპის, პროექტების მართვისა და პერსონალური განვითარების ტრენინგები მოწვეული სპიკერებისგან.</p>
+    <div class="container">
+        
+        <h2>ჩვენი პროგრამები</h2>
+        <div class="packages">
+            <div class="card">
+                <h3>3-დღიანი ინტენსივი</h3>
+                <p>გუნდური მუშაობისა და კომუნიკაციის ვორქშოფები</p>
+                <div class="price">500 GEL</div>
+                <p>📍 ბათუმის ბულვარი</p>
             </div>
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-                <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-2xl mb-6">🎉</div>
-                <h3 class="text-xl font-bold mb-3 text-slate-900">გასართობი ივენთები</h3>
-                <p class="text-slate-600 text-sm leading-relaxed">სანაპიროს თამაშები, კოცონი, მუსიკალური საღამოები და ექსკურსიები ულამაზეს ბათუმში.</p>
-            </div>
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-                <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-2xl mb-6">🏨</div>
-                <h3 class="text-xl font-bold mb-3 text-slate-900">სრული კომფორტი</h3>
-                <p class="text-slate-600 text-sm leading-relaxed">სასტუმროში განთავსება, 3-ჯერადი კვება და ყველა საჭირო რესურსი ბანაკის განმავლობაში.</p>
+            <div class="card">
+                <h3>5-დღიანი სრული კურსი</h3>
+                <p>ლიდერობის აკადემია, ეკო-კვლევები და პროექტების მართვა</p>
+                <div class="price">800 GEL</div>
+                <p>📍 ბათუმის ტექნოპარკი</p>
             </div>
         </div>
-    </section>
 
-    <!-- ფასები და პაკეტები -->
-    <section id="packages" class="py-20 bg-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl font-bold text-slate-950 mb-4">შეარჩიე შენთვის სასურველი პაკეტი</h2>
-                <p class="text-slate-600">აირჩიე 3 ან 5 დღიანი ბანაკი და შემოუერთდი სტუდენტურ თავგადასავალს.</p>
+        <h2>ცხოვრება ბანაკში (აქტივობები)</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80" alt="გუნდური მუშაობა">
+                <div class="gallery-caption">გუნდური მუშაობა და იდეების გენერირება</div>
             </div>
-            
-            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <!-- 3 დღიანი პაკეტი -->
-                <div class="bg-white rounded-2xl shadow-md p-8 border border-slate-200/60 relative overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <span class="bg-indigo-50 text-indigo-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">ინტენსიური</span>
-                        <h3 class="text-2xl font-bold mt-4 text-slate-900">3-დღიანი ბანაკი</h3>
-                        <p class="text-slate-500 text-sm mt-1">იდეალური ვარიანტი მოკლე დროში მაქსიმალური ემოციისთვის</p>
-                        <div class="my-6">
-                            <span class="text-4xl font-black text-slate-900">500 ₾</span>
-                            <span class="text-slate-500 text-sm">/ სრული პაკეტი</span>
-                        </div>
-                        <ul class="space-y-3 text-sm text-slate-600 border-t border-slate-100 pt-6">
-                            <li class="flex items-center gap-2">✅ სასტუმროში განთავსება (2 ღამე)</li>
-                            <li class="flex items-center gap-2">✅ 3-ჯერადი კვება</li>
-                            <li class="flex items-center gap-2">✅ დასწრება ყველა ვორქშოფზე</li>
-                            <li class="flex items-center gap-2">✅ ბათუმის შიდა ტური</li>
-                        </ul>
-                    </div>
-                    <a href="#register" onclick="selectCamp('3day')" class="block w-full text-center mt-8 bg-indigo-600 text-white font-semibold py-3 rounded-xl hover:bg-indigo-700 transition">არჩევა</a>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="კრეატიული ვორქშოფი">
+                <div class="gallery-caption">ტექნოლოგიური და კრეატიული ვორქშოფები</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" alt="პრეზენტაციის უნარები">
+                <div class="gallery-caption">ლიდერობის და პრეზენტაციის უნარების განვითარება</div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>გაიარე წინასწარი რეგისტრაცია</h2>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="studentName">მოზარდის სახელი და გვარი</label>
+                    <input type="text" id="studentName" required placeholder="მაგ: გიორგი კირკიტაძე">
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentAge">ასაკი / კლასი</label>
+                    <input type="number" id="studentAge" min="12" max="19" required placeholder="მაგ: 15">
                 </div>
 
-                <!-- 5 დღიანი პაკეტი -->
-                <div class="bg-white rounded-2xl shadow-xl p-8 border-2 border-indigo-600 relative overflow-hidden flex flex-col justify-between">
-                    <div class="absolute top-0 right-0 bg-indigo-600 text-white text-xs font-bold px-4 py-1.5 rounded-bl-xl uppercase tracking-wider">პოპულარული</div>
-                    <div>
-                        <span class="bg-amber-50 text-amber-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">სრული თავგადასავალი</span>
-                        <h3 class="text-2xl font-bold mt-4 text-slate-900">5-დღიანი ბანაკი</h3>
-                        <p class="text-slate-500 text-sm mt-1">სრულფასოვანი დასვენება და სიღრმისეული ტრენინგ-კურსი</p>
-                        <div class="my-6">
-                            <span class="text-4xl font-black text-slate-900">800 ₾</span>
-                            <span class="text-slate-500 text-sm">/ სრული პაკეტი</span>
-                        </div>
-                        <ul class="space-y-3 text-sm text-slate-600 border-t border-slate-100 pt-6">
-                            <li class="flex items-center gap-2">✅ სასტუმროში განთავსება (4 ღამე)</li>
-                            <li class="flex items-center gap-2">✅ 3-ჯერადი კვება + ყავის შესვენებები</li>
-                            <li class="flex items-center gap-2">✅ სერტიფიცირებული ტრენინგები</li>
-                            <li class="flex items-center gap-2">✅ ბათუმის ბოტანიკური ბაღის ტური</li>
-                            <li class="flex items-center gap-2">✅ გრანდიოზული გამოსამშვიდობებელი ივენთი</li>
-                        </ul>
-                    </div>
-                    <a href="#register" onclick="selectCamp('5day')" class="block w-full text-center mt-8 bg-indigo-600 text-white font-semibold py-3 rounded-xl hover:bg-indigo-700 transition">არჩევა</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ბათუმის გალერეა -->
-    <section id="gallery" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <h2 class="text-3xl font-bold text-slate-950 mb-4">ულამაზესი ბათუმი გველოდება</h2>
-            <p class="text-slate-600">შეავლო თვალი იმ ადგილებს, სადაც ბანაკის ფარგლებში დავისვენებთ და ვიმოგზაურებთ.</p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            <div class="overflow-hidden rounded-2xl h-64 group shadow-sm">
-                <img src="https://images.unsplash.com/photo-1561361058-c24cecae35ca?auto=format&fit=crop&w=600&q=80" alt="ბათუმის ბულვარი" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-            </div>
-            <div class="overflow-hidden rounded-2xl h-64 group shadow-sm">
-                <img src="https://images.unsplash.com/photo-1596120233896-ee8dbcf6ec5d?auto=format&fit=crop&w=600&q=80" alt="ბათუმის სანაპირო" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-            </div>
-            <div class="overflow-hidden rounded-2xl h-64 group shadow-sm">
-                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80" alt="ღამის ბათუმი" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-            </div>
-        </div>
-    </section>
-
-    <!-- რეგისტრაციის სექცია -->
-    <section id="register" class="py-20 bg-indigo-950 text-white relative">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold mb-4">გაიარე ონლაინ რეგისტრაცია</h2>
-                <p class="text-indigo-200">შეავსე ფორმა, აირჩიე შენი უნივერსიტეტი და დაჯავშნე ადგილი ბანაკში.</p>
-            </div>
-
-            <!-- ფორმა -->
-            <form id="registrationForm" onsubmit="handleRegistration(event)" class="bg-white text-slate-900 p-8 md:p-10 rounded-3xl shadow-xl space-y-6">
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-2">სახელი</label>
-                        <input type="text" required id="firstName" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-2">გვარი</label>
-                        <input type="text" required id="lastName" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    </div>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-2">ტელეფონის ნომერი</label>
-                        <input type="tel" required id="phone" placeholder="5XX XX XX XX" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-2">ელ-ფოსტა</label>
-                        <input type="email" required id="email" placeholder="example@domain.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-2">აირჩიე შენი უნივერსიტეტი</label>
-                    <select id="university" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option value="" disabled selected>აირჩიე სიაოდან...</option>
-                        <option value="ივანე ჯავახიშვილის სახელობის თბილისის სახელმწიფო უნივერსიტეტი (თსუ)">ივანე ჯავახიშვილის სახელობის თბილისის სახელმწიფო უნივერსიტეტი (თსუ)</option>
-                        <option value="ილიას სახელმწიფო უნივერსიტეტი (ილიაუნი)">ილიას სახელმწიფო უნივერსიტეტი (ილიაუნი)</option>
-                        <option value="საქართველოს ტექნიკური უნივერსიტეტი (სტუ)">საქართველოს ტექნიკური უნივერსიტეტი (სტუ)</option>
-                        <option value="თავისუფალი უნივერსიტეტი">თავისუფალი უნივერსიტეტი</option>
-                        <option value="კავკასიის უნივერსიტეტი (CU)">კავკასიის უნივერსიტეტი (CU)</option>
-                        <option value="საქართველოს უნივერსიტეტი (UG)">საქართველოს უნივერსიტეტი (UG)</option>
-                        <option value="შავი ზღვის საერთაშორისო უნივერსიტეტი (IBSU)">შავი ზღვის საერთაშორისო უნივერსიტეტი (IBSU)</option>
-                        <option value="თბილისის სახელმწიფო სამედიცინო უნივერსიტეტი (თსსუ)">თბილისის სახელმწიფო სამედიცინო უნივერსიტეტი (თსსუ)</option>
-                        <option value="საქართველოს აგრარული უნივერსიტეტი">საქართველოს აგრარული უნივერსიტეტი</option>
-                        <option value="ქუთაისის საერთაშორისო უნივერსიტეტი (KIU)">ქუთაისის საერთაშორისო უნივერსიტეტი (KIU)</option>
-                        <option value="ბათუმის შოთა რუსთაველის სახელმწიფო უნივერსიტეტი (ბსუ)">ბათუმის შოთა რუსთაველის სახელმწიფო უნივერსიტეტი (ბსუ)</option>
-                        <option value="სოხუმის სახელმწიფო უნივერსიტეტი">სოხუმის სახელმწიფო უნივერსიტეტი</option>
-                        <option value="აკაკი წერეთლის სახელმწიფო უნივერსიტეტი">აკაკი წერეთლის სახელმწიფო უნივერსიტეტი</option>
+                <div class="form-group">
+                    <label for="track">აირჩიე მიმართულება</label>
+                    <select id="track" required>
+                        <option value="">-- აირჩიე მიმართულება --</option>
+                        <option value="ლიდერობა და მენეჯმენტი">ლიდერობა და მენეჯმენტი</option>
+                        <option value="ტექნოლოგიები და რობოტიკა">ტექნოლოგიები და რობოტიკა</option>
+                        <option value="ეკოლოგია და გარემოს დაცვა">ეკოლოგია და გარემოს დაცვა</option>
                     </select>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-2">ბანაკის ხანგრძლივობა</label>
-                    <div class="grid grid-cols-2 gap-4">
-                        <label class="border-2 border-slate-100 rounded-xl p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition" id="label3day">
-                            <div class="flex items-center gap-3">
-                                <input type="radio" name="camp_type" value="3day" id="radio3day" checked onchange="updateFormPrice()" class="w-4 h-4 text-indigo-600">
-                                <span class="font-bold text-sm">3-დღიანი</span>
-                            </div>
-                            <span class="font-black text-indigo-600">500 ₾</span>
-                        </label>
-                        <label class="border-2 border-slate-100 rounded-xl p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition" id="label5day">
-                            <div class="flex items-center gap-3">
-                                <input type="radio" name="camp_type" value="5day" id="radio5day" onchange="updateFormPrice()" class="w-4 h-4 text-indigo-600">
-                                <span class="font-bold text-sm">5-დღიანი</span>
-                            </div>
-                            <span class="font-black text-indigo-600">800 ₾</span>
-                        </label>
-                    </div>
+                <div class="form-group">
+                    <label for="parentPhone">მშობლის/მეურვის ტელეფონის ნომერი</label>
+                    <input type="tel" id="parentPhone" required placeholder="5XX XX XX XX">
                 </div>
 
-                <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-4 rounded-xl hover:bg-indigo-700 transition transform hover:-translate-y-0.5 shadow-md">რეგისტრაციის დასრულება</button>
+                <button type="submit">მოთხოვნის გაგზავნა</button>
             </form>
-        </div>
-    </section>
-
-    <!-- წარმატებული რეგისტრაციის მოდალური ფანჯარა -->
-    <div id="successModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
-        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300">
-            <div class="w-16 h-16 bg-green-100 text-green-600 text-3xl rounded-full flex items-center justify-center mx-auto mb-6">🎉</div>
-            <h3 class="text-2xl font-bold text-center text-slate-900 mb-2">რეგისტრაცია წარმატებულია!</h3>
-            <p class="text-slate-500 text-center text-sm mb-6">შენი მონაცემები წარმატებით შეინახა. ბანაკის საორგანიზაციო ჯგუფი მალე დაგიკავშირდება.</p>
-            
-            <div class="bg-slate-50 p-4 rounded-2xl mb-6 space-y-2 text-sm">
-                <div class="flex justify-between"><span class="text-slate-500">სტუდენტი:</span> <span id="modalName" class="font-semibold text-slate-800"></span></div>
-                <div class="flex justify-between"><span class="text-slate-500">უნივერსიტეტი:</span> <span id="modalUni" class="font-semibold text-slate-800 text-right max-w-[200px] truncate"></span></div>
-                <div class="flex justify-between"><span class="text-slate-500">პაკეტი:</span> <span id="modalPack" class="font-semibold text-slate-800"></span></div>
-                <div class="border-t border-slate-200 my-2 pt-2 flex justify-between font-bold text-base"><span class="text-slate-900">გადასახდელი:</span> <span id="modalPrice" class="text-indigo-600"></span></div>
-            </div>
-
-            <button onclick="closeModal()" class="w-full bg-slate-900 text-white font-semibold py-3 rounded-xl hover:bg-slate-800 transition">დახურვა</button>
         </div>
     </div>
 
-    <!-- ფუტერი -->
-    <footer class="bg-slate-950 text-slate-500 py-8 border-t border-slate-900 text-center text-xs">
-        <p>&copy; 2026 ბათუმის სტუდენტური ბანაკი. ყველა უფლება დაცულია.</p>
-    </footer>
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <h3>🎉 რეგისტრაციის მოთხოვნა მიღებულია!</h3>
+            <p id="modalMessage"></p>
+            <button class="close-btn" onclick="closeModal()">დახურვა</button>
+        </div>
+    </div>
 
-    <!-- JavaScript ინტერაქციულობისთვის -->
     <script>
-        // პაკეტის არჩევა ბარათიდან და ფორმაში ავტომატური ასახვა
-        function selectCamp(type) {
-            if(type === '3day') {
-                document.getElementById('radio3day').checked = true;
-            } else {
-                document.getElementById('radio5day').checked = true;
-            }
-            updateFormPrice();
-        }
-
-        // რადიო ღილაკების ვიზუალური ეფექტები ფასის მიხედვით
-        function updateFormPrice() {
-            const is3day = document.getElementById('radio3day').checked;
-            const label3 = document.getElementById('label3day');
-            const label5 = document.getElementById('label5day');
-
-            if(is3day) {
-                label3.classList.add('border-indigo-600', 'bg-indigo-50/30');
-                label5.classList.remove('border-indigo-600', 'bg-indigo-50/30');
-            } else {
-                label5.classList.add('border-indigo-600', 'bg-indigo-50/30');
-                label3.classList.remove('border-indigo-600', 'bg-indigo-50/30');
-            }
-        }
-        // პირველადი გაშვება ვიზუალის დასასმელად
-        updateFormPrice();
-
-        // ფორმის გაგზავნის დამუშავება
-        function handleRegistration(event) {
-            event.preventDefault();
-
-            // მონაცემების წამოღება
-            const firstName = document.getElementById('firstName').value;
-            const lastName = document.getElementById('lastName').value;
-            const uni = document.getElementById('university').value;
-            const campType = document.querySelector('input[name="camp_type"]:checked').value;
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
             
-            const packName = campType === '3day' ? '3-დღიანი ბანაკი' : '5-დღიანი ბანაკი';
-            const price = campType === '3day' ? '500 ₾' : '800 ₾';
+            const name = document.getElementById('studentName').value;
+            const track = document.getElementById('track').value;
+            
+            const message = `მადლობა, ${name}! შენი მოთხოვნა მიმართულებაზე "${track}" წარმატებით დარეგისტრირდა. ჩვენ მალე დავუკავშირდებით მშობელს მითითებულ ნომერზე!`;
+            
+            document.getElementById('modalMessage').innerText = message;
+            document.getElementById('successModal').style.display = 'flex';
+        });
 
-            // მოდალურ ფანჯარაში მონაცემების ჩასმა
-            document.getElementById('modalName').innerText = firstName + ' ' + lastName;
-            document.getElementById('modalUni').innerText = uni;
-            document.getElementById('modalPack').innerText = packName;
-            document.getElementById('modalPrice').innerText = price;
-
-            // მოდალური ფანჯრის ჩვენება ანიმაციით
-            const modal = document.getElementById('successModal');
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-                modal.classList.remove('opacity-0');
-                modal.querySelector('div').classList.remove('scale-95');
-            }, 10);
-        }
-
-        // მოდალური ფანჯრის დახურვა და ფორმის გასუფთავება
         function closeModal() {
-            const modal = document.getElementById('successModal');
-            modal.classList.add('opacity-0');
-            modal.querySelector('div').classList.add('scale-95');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                document.getElementById('registrationForm').reset();
-                updateFormPrice();
-            }, 300);
+            document.getElementById('successModal').style.display = 'none';
+            document.getElementById('registrationForm').reset();
         }
     </script>
 </body>
